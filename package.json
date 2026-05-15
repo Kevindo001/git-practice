@@ -1,0 +1,12 @@
+{
+  "name": "git-practice",
+  "version": "1.0.0",
+  "description": "Simple REST API scaffold for practicing git workflows",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
