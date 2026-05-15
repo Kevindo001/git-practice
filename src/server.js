@@ -6,6 +6,11 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.url} - ${new Date().toISOString()}`);
+  next();
+});
+
 app.get("/", (req, res) => {
   res.json({ status: "ok", message: "API is running" });
 });
