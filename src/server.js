@@ -1,5 +1,5 @@
 const express = require("express");
-const { getUsers, addUser } = require("./db");
+const { getUsers, getUser, addUser, updateUser } = require("./db");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -21,6 +21,19 @@ app.post("/users", (req, res) => {
   }
   const user = addUser({ name, email });
   res.status(201).json(user);
+});
+
+app.patch("/users/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const { name, email } = req.body;
+  if (email !== undefined && !email.includes("@")) {
+    return res.status(400).json({ error: "email must contain @" });
+  }
+  const user = updateUser(id, { name, email });
+  if (!user) {
+    return res.status(404).json({ error: "User not found" });
+  }
+  res.json(user);
 });
 
 app.listen(PORT, () => {
