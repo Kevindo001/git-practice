@@ -15,4 +15,16 @@ function addUser({ name, email }) {
   return user;
 }
 
-module.exports = { getUsers, addUser };
+function getUser(id) {
+  return users.find((u) => u.id === id);
+}
+
+function updateUser(id, fields) {
+  const user = users.find((u) => u.id === id);
+  if (!user) return null;
+  if (fields.name !== undefined) user.name = fields.name;
+  if (fields.email !== undefined) user.email = fields.email;
+  return user;
+}
+
+module.exports = { getUsers, getUser, addUser, updateUser };
